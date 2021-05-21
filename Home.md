@@ -11,17 +11,22 @@ _**Neon8**_ is a discord bot in development that's handy for playing Vampire: th
 - Write notes to remember important (or silly) information for the campaign!
 - Peacocks? :peacock: _Peacocks!_
 
-More features, including getting more out of saved stats, to make your life easier are Coming Soon:tm:
+More features to make your life easier, including getting more out of saved stats, are Coming Soon:tm:
 
 # Commands
 
-- This bot uses a period < `.` > as the command prefix. In future I may make this assignable by server, but no promises. Because the prefix can be adjusted easily in the code I have left it out of the names in this wiki, but included it in examples to make demonstrating easier.
-- Commands are case insensitive, so if you really wanted you could input a command like this: `.sHoW_aLL`, though I'm not sure why you'd want to. But hey, you do you. <br/> (Parameters may or may not be case sensitive. It varies)
-- Square brackets ( [ ] ) mean that the parameter is optional.
-- Aliases are alternative names for the command. I'm forgetful and a little lazy, so I like to have alternatives - chances are that I'll remember at least one of them. :)
+<details open> <summary> &nbsp; Hide/unhide information by clicking the text next to an arrow. </summary>
+<br>
+
+- This bot uses a period < `.` > as the **command prefix**. Because the prefix can be adjusted easily in the code I have left it out of the names in this wiki, but included it in examples to make demonstrating the use of the commands a bit easier.
+  * In future I may make this assignable by server, but no promises.
+- **Commands are case insensitive**, so if you really wanted you could input a command like this: `.sHoW_aLL` (not sure why you'd want to, but hey, you do you).
+  * Parameters may or may not be case sensitive. It varies.
+- Square brackets ( **[ ]** ) mean that the parameter is **optional**.
+- Aliases are **alternative names for the command**. I'm forgetful, so chances are that I'll remember at least one of them. :)
   * E.g. `.showall`, `.list`, `.listall`, `.list_all`, and `.seeall` can all be used in place of `.show_all`
 
-I reference the Storyteller a few times below. In case anyone is confused: that's the name for a Game Master (GM) in the Vampire the Masquerade system.
+</details>
 
 Commands fall into 4 general categories:
 - [Dice](#dice)
@@ -90,9 +95,18 @@ Commands fall into 4 general categories:
 Aliases: _basic, br_ <br/>
 
 **Usage**: `basicroll <total # of dice> <# of hunger dice> <# of successes required> [<comment>]`
-> Roll some dice! This version presents your results in plain text. If your hunger stat has been saved in the database, you can input `y` or `yes` for `<# of hunger dice>`, and it will automatically apply your saved stat to the roll. Examples are probably easier than a long-winded explanation. <br/> <br/> Examples:
+> Roll some dice! This version presents your results in plain text. If your hunger stat has been saved in the database, you can input `y` or `yes` for `<# of hunger dice>`, and it will automatically apply your saved stat to the roll. <br/> <br/> Examples:
+> - **`.basicroll 3 0 0 Willpower re-roll`** is 3 total dice, 0 hunger, 0 DC specified. "Willpower re-roll" is added as a comment.
+> - **`.basicroll 2 y 1`** is 2 total dice, `y` says to use your saved hunger stat, and DC is 1. If your hunger stat is larger than the total, the lower number is rolled.
+
+<details> <summary> More long-winded examples here </summary>
+<br>
+
 > - **`.basicroll 6 2 0 Storyteller why are you sus?`** is used for my Dexterity(3) + Athletics(3) check (total = 6), where my hunger is 2 and the Storyteller hasn't told me the DC. This will roll 4 normal dice and 2 hunger dice. The comment at the end is included along with the results of the roll. :)
 > - **`.basicroll 3 y 2`** uses my saved hunger stat instead of me having to specify the number. My total number of dice is 3, and the DC is 2. If my saved hunger stat is higher than the total dice, it will only roll as many as the total (i.e. if my hunger is 4, it will only roll 3 dice).
+
+</details>
+
 
 ### qroll
 Aliases: _randroll, qr, quantum, random_ <br/>
@@ -109,6 +123,8 @@ Aliases: _r, v5, m5, v5roll, m5roll, roll5e, rollv5_ <br/>
 &nbsp;
 ## Notes
 
+Subcommands in the table below are in italics. Please be aware that **note titles are case sensitive**.
+
 <details open>
 <summary> Notes Commands Table </summary>
 <br>
@@ -116,12 +132,12 @@ Aliases: _r, v5, m5, v5roll, m5roll, roll5e, rollv5_ <br/>
 | Command | Description | Aliases |
 |---------|-------------|---------|
 | [**note**](#notes) | A group of commands. Called with `.note <command> [<parameters>]` <br/> Not entering a command pulls up a help message. | **notes** |
-| [󠀠󠀠&nbsp; note _delete_](#note-delete) | Delete one or more notes. _(Anyone can use this; to be changed in future.)_ | _remove, del_ |
-| [&nbsp; note _edit_](#note-edit) | Edit an existing note, which over-writes the current one. User-locked. | _update, change, modify_ |
-| [&nbsp; note _help_](#note-help) | Pulls up the list of commands for the note group, with information on what each of them do. | _info_ |
-| [&nbsp; note _list_](#note-list) | Show a list of all notes in the server. | _all_ |
-| [&nbsp; note _read_](#note-read) | Read an existing note. | _see, view, select_ |
-| [&nbsp; note _write_](#note-write) | Write a new note. | _make, new_ |
+| [󠀠󠀠note _delete_](#note-delete) | Delete one or more notes. _(Anyone can use this; to be changed in future.)_ | _remove, del_ |
+| [note _edit_](#note-edit) | Edit an existing note, which over-writes the current one. User-locked. | _update, change, modify_ |
+| [note _help_](#note-help) | Pulls up the list of commands for the note group, with information on what each of them do. | _info_ |
+| [note _list_](#note-list) | Show a list of all notes in the server. | _all_ |
+| [note _read_](#note-read) | Read an existing note. | _see, view, select_ |
+| [note _write_](#note-write) | Write a new note. | _make, new_ |
 
 </details>
 
@@ -138,7 +154,7 @@ Aliases: _notes_ <br/>
 Aliases: _remove, del_ <br/>
 
 **Usage**: `note delete <note title(s), separated, by, commas>`
-> Delete one or more notes. Sends a message asking if you're sure to confirm before actually deleting anything. Currently set so anyone can delete any note in the server, which is probably something I might want to change later.
+> Delete one or more notes. Sends a message asking if you're sure to confirm before actually deleting anything. Currently set so anyone can delete any note in the server (might change that later).
 
 ### note edit
 Aliases: _update, change, modify_ <br/>
@@ -215,13 +231,13 @@ Aliases: _regfull_ <br/>
 Aliases: _rem, delete, del_ <br/>
 
 **Usage**: `remove [<@user>]`
-> Delete a player from the database. You can leave it blank, in which case it is your information that will be deleted; or @mention another user to delete theirs. This command can only be used by the Storyteller and the bot owner. <br/> <br/> (My function for that is a little janky. Eventually I'd like to have a server settings table in the database, and one or more people can be registered with these permissions through that.)
+> Delete a player from the database. You can leave it blank, in which case it is your information that will be deleted; or @mention another user to delete theirs. This command can only be used by the Storyteller and the bot owner.
 
 ### show
 Aliases: _see, view_ <br/>
 
 **Usage**: `show [@user] [<stat name(s), separated, by, commas>]`
-> Show one or more of the user's stats. Can @mention to check someone else's stats. Leave blank to show all of that user's stats. <br/> <br/> Examples are easier than trying to explain properly. <br/> **`.show`** brings up a list of all of your stats. <br/> **`.show <@user>`** brings up a list of all of the @mentioned user's stats <br/> **`.show hunger`** brings up your hunger stat; **`.show hunger, stains, humanity`** will bring up your hunger, stains, and humanity stats respectively <br/> **`.show <@user> total willpower`** brings up the @ mentioned user's total willpower; **`.show <@user> total willpower, superficial`** brings up the @mentioned user's total willpower and superficial damage stats, respectively. <br/> <br/> Make sense? I sure hope so.
+> Show one or more of the user's stats. Can @mention to check someone else's stats. Leave blank to show all of that user's stats. <br/> <br/> Examples: <br/> **`.show`** brings up a list of all of your stats. <br/> **`.show <@user>`** brings up a list of all of the @mentioned user's stats <br/> **`.show hunger`** brings up your hunger stat; **`.show hunger, stains, humanity`** will bring up your hunger, stains, and humanity stats respectively <br/> **`.show <@user> total willpower`** brings up the @ mentioned user's total willpower; **`.show <@user> total willpower, superficial`** brings up the @mentioned user's total willpower and superficial damage stats, respectively. <br/> <br/> Make sense? I sure hope so.
 
 ### show_all
 Aliases: _showall, list, listall, list_all, seeall_ <br/>
@@ -285,16 +301,35 @@ List of currently integrated stats:
 * Aggravated Damage
 * Health
 
-No one wants to write out **`.update aggravated damage 1`** every time they take a bad hit, especially when something like **`.set agg 1`** is so much simpler and faster. But remembering specific shortcuts for a stat takes up precious brainpower - brainpower you could be using for your game!
+That's all well and good, but what if you're tired of typing out **`current willpower`** every single time you need to spend willpower? Use the magic of synonyms and shortcuts to make things a bit faster! I've tried to think of as many combinations and shortcuts as possible, so chances are whatever you write will work.
 
-**I got you, fam.**
+> Example: **`.update aggravated damage 1`** becomes **`.set agg 1`**
 
-Or at least, I hope I got you. I've tried. I have made long lists of synonyms and shortcuts for the various stats, as many as I could think of, so you don't have to!
+Isn't that better?
 
-I will also make a table to put here that includes all of them, in case you'd prefer to see it rather than just guess. I haven't made it quite yet though, so stay tuned.
+* Variations of stat names are all **case insensitive** (any combination of capitals and lowercase is fine).
+* The bot **ignores spaces and underscores**, so use them as much or as little as you like.
+* In the table below they are all in lowercase without any spaces or underscores.
+* The most common and useful ones are in bold.
+
+So `total will` is just as valid as `total_will`, `TotalWill`, and `t o t a l w i l l`.
 
 &nbsp;
--- _More information to come_ -- <br/>
+
+| Stat Name in Database | Aliases and Abbreviations | Typos |
+|-------------|---------|---|
+| hunger | **`hung`**, **`hun`**, **`hungerdice`**, **`hungdice`**, **`bloodpool`**, **`bp`**, **`currenthunger`**, `hungry`, `currenthung`, `hd`, `blooddice`, `bd` | `hugn`, `hugner`, `hungre`, `curenthunger`, `curenthung`, `bloop`, `blooppool` |
+| humanity | **`hum`**, **`human`**, `huemanatee`, `humane` | **`humanty`**, **`humantiy`**, `humanit`, `humanaty` |
+| stains | **`stain`**, **`st`** | `stian`, `stians`, `stans` |
+| current_willpower | **`will`**, **`willpower`**, **`currentwillpower`**, **`currentwill`**, **`wp`**, `currentwp`, `currentwp`, `current`, `cwill`, `cwp`, `cw`, `willp`, `currentwillp`, `cwillp` | `wilpower`, `curentwillpower`, `curentwill`, `wil`, `currentwilpower`, `curentwilpower`, `wpwr`, `willpwr`, `wllpwr`, `wlpwr` |
+| total_willpower | **`totalwill`**, **`totalwillpower`**, **`t`**, **`willtotal`**, `totalwp`, `twp`, `total`, `twill`, `tot`, `totwill`, `willpowertotal`, `wptotal`, `tw`, `twillp`, `twillpower` | `totalwilpower`, `totalwil`, `tote`, `totlewillpower`, `totlwillpower`, `totwil`, `totwp`, `to`, `twil` |
+| superficial_damage | **`superficial`**, **`super`**, **`superficialdamage`**, **`superdmg`**, `superficialdmg`, `sdmg`, `sdamage`, `sdmg` | `supre`, `superficaldamage`, `superficaldmg`, `superfical`, `superfishul`, `superfishuldamage`, `superfishuldmg` |
+| aggravated_damage | **`agg`**, **`aggravated`**, **`aggr`**, **`aggravateddamage`**, **`aggdamage`**, **`aggdmg`**, `aggrdmg`, `aggravateddmg`, `aggra`, `admg`, `adamage` | `aggro`, `aggrivated`, `aggrivateddamage`, `aggrivateddmg`, `aggrevated`, `aggrevateddamage`, `aggrovateddmg`, `aggrovated`, `aggrovateddamage` |
+| health | **`hp`**, **`heal`**, `hitpoints`, `healthpoints`, `healthbar`, `life` | **`heath`**, `healh`, `helth` |
+
+
+&nbsp;
+-- _It's not the prettiest, but it's what I've got for now._ -- <br/>
 &nbsp;
 
 &nbsp;
